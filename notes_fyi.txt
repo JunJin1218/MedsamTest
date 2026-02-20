@@ -1,0 +1,23 @@
+- prostate (주변부) (Label 1)
+- prostate (중심부) (Label 2)
+- pubic bone (Label 3)
+- bladder (Label 4)
+- rectum (Label 5)
+- SV (Lavbel 6)
+
+boxing gt algorithm ->
+슬라이드 하나 따서 거기에 있는 label을 고른다 ->
+그 labeling된 마스크의 좌표 xy의 minmax를 찾아서 ground truth box로 정함
+
+이해완?
+
+학습은 bbox 모델 (Resnet 기반 모델)에다가
+이미지 제공 -> 박싱 -> gt랑 비교해서 loss -> backprop
+
+이게 bboxing model 구상단계
+한번에 모든 label을 처리하게 할거임...
+
+전체적인 학습 파이프라인
+
+1. 이미지 -> preprocessing -> bbox model -> bbox -> gt랑 비교해서 bbox model 학습
+2. 이미지 -> preprocessing -> trained bbox model -> bbox + image -> pretrained medsam2 -> segmenetation mask -> gt랑 비교해서 medsam fine-tuning
